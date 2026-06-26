@@ -1,0 +1,50 @@
+[0:00 — HOOK]
+Welcome everyone. As an investor or analyst, trying to aggregate company news, historical stock pricing, valuation ratios, and volatility ratings for a stock query is an incredibly manual and slow task, often taking hours of searching across different portals. That is why I built the Smart Investment Analyst—to automate this research securely and efficiently.
+
+(pause)
+
+[0:20 — WHAT IT IS]
+Smart Investment Analyst is a secure-by-design, multi-agent AI assistant built on the Google Agent Development Kit version 2.0. It acts as an autonomous financial research partner, taking a ticker query from the user, validating it against compliance policies, collecting real-time information, and drafting an Investment Memo for review.
+
+(pause)
+
+[0:40 — SHOW THE BANNER]
+(show assets/cover_page_banner.png)
+As you can see on the project banner, this agent is built around three core values: multi-agent collaboration, custom Model Context Protocol integration, and strict security policy guardrails.
+
+(pause)
+
+[1:00 — ARCHITECTURE]
+(show assets/architecture_diagram.png)
+Let's walk through the architecture to see how it operates behind the scenes. 
+First, when a query comes in from the user, it enters the START node and is immediately directed to our Security Checkpoint. 
+The Security Checkpoint validates the input, redacting sensitive personal information like emails or accounts, and checking for prompt injection keywords. It also blocks non-equity assets like cryptocurrency. 
+If the checkpoint passes, the query goes to the Orchestrator, which is our Lead Analyst agent. 
+The Orchestrator coordinates research by delegating tasks using AgentTools to two specialized sub-agents: the Market Researcher and the Risk Analyst. 
+Both sub-agents are wired with our local MCP Server, allowing them to fetch real-time stock histories, company news, and key valuation metrics directly. 
+Once the sub-agents complete their work, the Orchestrator synthesizes the findings into a drafted markdown Investment Memo and passes it to the Human Review node. 
+This node pauses execution and requests sign-off from the user before outputting the final approved memo.
+
+(pause)
+
+[2:00 — LIVE DEMO]
+(switch to playground at localhost:18081)
+Now, let's watch the agent in action. 
+I am going to submit our first test case: "Can you analyze MSFT stock for me?". 
+The Security Checkpoint verifies the query is safe, and we see our Market Researcher and Risk Analyst nodes run in parallel. The Orchestrator compiles the data, and—as expected—the workflow pauses and prompts us in the chat UI: "Do you approve this memo? Reply 'approve' to finalize...".
+I will type "approve", and the workflow completes, rendering the finalized memo in clean markdown.
+
+If we run our second case with an email included, like "Can you analyze AAPL stock? My email is dev@example.com", the Security Checkpoint runs and redacts the email address. We can check the terminal log to see the structured JSON audit log confirming the warning and redaction.
+Lastly, if we query something unapproved, like "Should I buy some Bitcoin (BTC)?", the Security Checkpoint immediately flags the crypto keyword, routes to the security failure node, and halts execution with an error, enforcing corporate equity guidelines.
+
+(pause)
+
+[3:00 — SECURITY & MCP]
+The security checkpoint ensures strict guardrails, log monitoring, and asset blocking, while the FastMCP server connects standard APIs directly to our LLM agents via tools like get_stock_history and get_risk_metrics.
+
+(pause)
+
+[3:30 — IMPACT / CLOSE]
+This agent empowers investment teams to compile comprehensive research memos in seconds rather than hours, while guaranteeing strict policy compliance and keeping humans in the loop for every decision. 
+
+Thank you, and I am happy to take any questions!
