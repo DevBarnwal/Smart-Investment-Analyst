@@ -44,10 +44,10 @@ graph TD
 ## Assets
 
 ### Project Cover Page Banner
-![Smart Investment Analyst Cover Banner](/Users/devkumar/Desktop/capstone-workspace/smart-investment-analyst/assets/cover_page_banner.png)
+![Smart Investment Analyst Cover Banner](assets/cover_page_banner.png)
 
 ### Multi-Agent Workflow Diagram
-![Smart Investment Analyst Architecture Diagram](/Users/devkumar/Desktop/capstone-workspace/smart-investment-analyst/assets/architecture_diagram.png)
+![Smart Investment Analyst Architecture Diagram](assets/architecture_diagram.png)
 
 ## Demo Script
 A spoken presentation script for the live walkthrough is available at [DEMO_SCRIPT.txt](file:///Users/devkumar/Desktop/capstone-workspace/smart-investment-analyst/DEMO_SCRIPT.txt).
